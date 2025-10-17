@@ -1,0 +1,144 @@
+{
+  "baseline": {
+    "modern_daily_wage_usd": 100.0,
+    "basket_definition": "Grain/staple food, housing/shelter, clothing, energy/fuel",
+    "ppi_scale": "1.0 = covers a daily family basket of essentials"
+  },
+  "civilizations": [
+    {
+      "name": "Babylonia (Old Babylonian)",
+      "unit": "Shekel (silver)",
+      "days_equivalent": 30,
+      "modern_usd": 3000.0,
+      "basket_coverage": 2.5,
+      "note": "1 shekel could buy ~300 liters of barley; enough for a family for weeks.",
+      "year_range": "2000 to 1600 BCE"
+    },
+    {
+      "name": "Ancient Egypt (New Kingdom)",
+      "unit": "Daily Ration (grain/beer/oil)",
+      "days_equivalent": 1,
+      "modern_usd": 100.0,
+      "basket_coverage": 1.0,
+      "note": "Wages given in bread/beer rations usually matched subsistence level.",
+      "year_range": "1550 to 1070 BCE"
+    },
+    {
+      "name": "Persian Achaemenid Empire",
+      "unit": "Daric (gold)",
+      "days_equivalent": 4,
+      "modern_usd": 400.0,
+      "basket_coverage": 3.5,
+      "note": "Gold daric worth several days of food and clothing.",
+      "year_range": "550 to 330 BCE"
+    },
+    {
+      "name": "Ancient Greece (Classical Athens)",
+      "unit": "Drachma",
+      "days_equivalent": 1,
+      "modern_usd": 100.0,
+      "basket_coverage": 1.2,
+      "note": "One drachma bought more grain than a family needed for a day; strong surplus in food terms.",
+      "year_range": "500 to 323 BCE"
+    },
+    {
+      "name": "Maurya Empire (India)",
+      "unit": "Karshapana (silver punch-marked coin)",
+      "days_equivalent": 1,
+      "modern_usd": 100.0,
+      "basket_coverage": 1.1,
+      "note": "Texts suggest one coin covered daily needs with modest surplus.",
+      "year_range": "321 to 185 BCE"
+    },
+    {
+      "name": "Hellenistic Kingdoms",
+      "unit": "Tetradrachm",
+      "days_equivalent": 4,
+      "modern_usd": 400.0,
+      "basket_coverage": 4.8,
+      "note": "A tetradrachm equaled four days wages, often used for bulk trade.",
+      "year_range": "323 to 31 BCE"
+    },
+    {
+      "name": "Roman Republic & Early Empire",
+      "unit": "Denarius",
+      "days_equivalent": 1,
+      "modern_usd": 100.0,
+      "basket_coverage": 1.0,
+      "note": "Covered daily food and some surplus, but rents and taxes ate heavily into income.",
+      "year_range": "509 BCE to 27 CE"
+    },
+    {
+      "name": "Han Dynasty (China)",
+      "unit": "5 Wu Zhu Coins",
+      "days_equivalent": 1,
+      "modern_usd": 100.0,
+      "basket_coverage": 0.8,
+      "note": "Laborers often struggled to cover essentials; wages near subsistence.",
+      "year_range": "202 BCE to 220 CE"
+    },
+    {
+      "name": "Parthian / Sassanian Empire",
+      "unit": "Silver Drachm",
+      "days_equivalent": 1,
+      "modern_usd": 100.0,
+      "basket_coverage": 1.0,
+      "note": "Comparable to Roman denarius in daily purchasing power.",
+      "year_range": "247 BCE to 651 CE"
+    },
+    {
+      "name": "Roman Empire (gold)",
+      "unit": "Aureus",
+      "days_equivalent": 25,
+      "modern_usd": 2500.0,
+      "basket_coverage": 20.0,
+      "note": "High-value coin used for state payments, not daily life.",
+      "year_range": "27 BCE to 284 CE"
+    },
+    {
+      "name": "Kushan Empire",
+      "unit": "Gold Dinar",
+      "days_equivalent": 20,
+      "modern_usd": 2000.0,
+      "basket_coverage": 12.0,
+      "note": "Likely used for trade, taxes, or elite payments; far beyond daily basket.",
+      "year_range": "30 to 375 CE"
+    },
+    {
+      "name": "Gupta Empire (India)",
+      "unit": "Dinar (gold)",
+      "days_equivalent": 20,
+      "modern_usd": 2000.0,
+      "basket_coverage": 15.0,
+      "note": "Gold coin held large purchasing power, far above daily needs.",
+      "year_range": "320 to 550 CE"
+    },
+    {
+      "name": "Maya (Classic Period)",
+      "unit": "100 Cacao Beans",
+      "days_equivalent": 1,
+      "modern_usd": 100.0,
+      "basket_coverage": 1.0,
+      "note": "Similar to Aztec; laborer\u2019s wage roughly matched daily needs.",
+      "year_range": "250 to 900 CE"
+    },
+    {
+      "name": "Aztec Empire",
+      "unit": "100 Cacao Beans",
+      "days_equivalent": 1,
+      "modern_usd": 100.0,
+      "basket_coverage": 0.9,
+      "note": "Covered food staples but little surplus for housing/clothing.",
+      "year_range": "1428 to 1521 CE"
+    },
+    {
+      "name": "Inca Empire",
+      "unit": "Day worth of Labor",
+      "days_equivalent": 1,
+      "modern_usd": 100.0,
+      "basket_coverage": 1.5,
+      "note": "State storehouses redistributed food/clothing, ensuring surplus security.",
+      "year_range": "1438 to 1533 CE"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historical Currency Converter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <div class="max-w-4xl mx-auto p-6">
+    <h1 class="text-3xl font-semibold mb-4">Historical Currency Converter</h1>
+    <p class="mb-6 text-sm text-gray-600">Convert modern currencies into historical units (and flip it).</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div>
+        <label class="block text-sm font-medium mb-1">Modern Currency</label>
+        <select id="currency" class="w-full p-2 border rounded">
+          <option>USD</option>
+          <option>EUR</option>
+          <option>GBP</option>
+          <option>CAD</option>
+          <option>AUD</option>
+          <option>JPY</option>
+          <option>CNY</option>
+          <option>INR</option>
+          <option>MXN</option>
+          <option>BRL</option>
+          <option>ZAR</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Amount</label>
+        <input id="amount" type="number" value="100" class="w-full p-2 border rounded" />
+      </div>
+
+      <div class="flex items-end">
+        <div>
+          <label class="block text-sm font-medium mb-1">Mode</label>
+          <div class="flex gap-2">
+            <button id="modeBtn" class="px-3 py-2 bg-indigo-600 text-white rounded">Modern → Historical</button>
+            <button id="convertBtn" class="px-3 py-2 border rounded">Convert</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="status" class="text-sm text-gray-600 mb-4">Ready.</div>
+
+    <div id="cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- result cards go here -->
+    </div>
+
+    <footer class="mt-8 text-xs text-gray-500">
+      Remember to set <code>FXRATES_API_KEY</code> in your Vercel environment variables before deploying.
+    </footer>
+  </div>
+
+  <script>
+    let mode = "modern-to-historical"; // or "historical-to-modern"
+    document.getElementById("modeBtn").addEventListener("click", () => {
+      mode = mode === "modern-to-historical" ? "historical-to-modern" : "modern-to-historical";
+      document.getElementById("modeBtn").textContent = mode === "modern-to-historical" ? "Modern → Historical" : "Historical → Modern";
+    });
+
+    async function convert() {
+      const currency = document.getElementById("currency").value;
+      const amount = Number(document.getElementById("amount").value) || 0;
+      document.getElementById("status").textContent = "Fetching rates and converting…";
+
+      try {
+        const q = new URLSearchParams({ currency, amount, mode });
+        const res = await fetch('/api/convert?' + q.toString());
+        const data = await res.json();
+        if (data.error) {
+          document.getElementById("status").textContent = "Error: " + data.error;
+          return;
+        }
+        document.getElementById("status").textContent = `Showing ${data.results.length} civilizations — mode: ${data.mode}`;
+        const cards = document.getElementById("cards");
+        cards.innerHTML = "";
+
+        data.results.forEach(r => {
+          const card = document.createElement("div");
+          card.className = "bg-white p-4 rounded shadow";
+
+          let bodyHtml = `<h3 class="font-semibold text-lg mb-1">${r.name}</h3>`;
+          bodyHtml += `<div class="text-sm text-gray-600 mb-2">${r.unit} • ${r.year_range || ""}</div>`;
+          bodyHtml += `<p class="text-sm text-gray-700 mb-2">${r.note || ""}</p>`;
+
+          if (data.mode === "modern-to-historical") {
+            bodyHtml += `<div class="mt-2"><span class="text-indigo-600 font-bold">${r.input_amount} ${r.input_currency}</span> ≈ <span class="font-medium">${r.units_equivalent === null ? "N/A" : r.units_equivalent.toFixed(4)}</span> ${r.unit}</div>`;
+            bodyHtml += `<div class="text-xs text-gray-500 mt-1">(${r.amount_in_usd} USD total; 1 ${r.unit} ≈ ${r.modern_usd_per_unit} USD)</div>`;
+          } else {
+            bodyHtml += `<div class="mt-2"><span class="text-indigo-600 font-bold">${r.input_historical_amount} ${r.unit}</span> ≈ <span class="font-medium">${r.amount_in_target_currency.toFixed(4)}</span> ${r.target_currency}</div>`;
+            bodyHtml += `<div class="text-xs text-gray-500 mt-1">(${r.amount_in_usd} USD total; 1 ${r.unit} ≈ ${r.modern_usd_per_unit} USD)</div>`;
+          }
+
+          card.innerHTML = bodyHtml;
+          cards.appendChild(card);
+        });
+
+      } catch (err) {
+        document.getElementById("status").textContent = "Fetch error: " + err;
+      }
+    }
+
+    document.getElementById("convertBtn").addEventListener("click", convert);
+
+    // initial convert
+    convert();
+  </script>
+</body>
+</html>
